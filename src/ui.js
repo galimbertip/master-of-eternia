@@ -278,7 +278,7 @@
       const arm = mine && p.armeria.length ? '<button class="chip" data-act="armeria">🗡️ ' + p.armeria.length + '</button>' : '';
       return '<div class="pbar ' + (mine ? 'me' : 'opp') + (g.active === p.index ? ' active' : '') + '">' +
         '<div class="pname">' + esc(p.name) + (p.shoutUsed ? ' <span title="grido usato">📣</span>' : '') + '</div>' +
-        '<div class="life">❤️ ' + p.life + '</div>' +
+        '<div class="life">❤️ ' + Math.max(0, p.life) + '</div>' +
         '<div class="crystals">' + crystals + '</div>' +
         '<div class="meta">✋' + p.hand.length + ' 📚' + p.deck.length + ' 🪦' + p.grave.length + arm + '</div>' +
         '</div>';

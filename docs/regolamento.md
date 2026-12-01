@@ -70,8 +70,16 @@ Ogni tuo turno ricevi un nuovo **Cristallo** (max 10) e scegli di quale Via è, 
 
 Parole chiave: Carica, Volo, Travolgere, Vigilanza, Entrata, Costante, Esaurisci, Squadra (+1/+1 con almeno altri 2 Guerrieri della tua fazione), Corruzione X (−X/−X fino a fine turno), Trasformazione.
 
-## Note sul prototipo v0.3.0
+## Collezione (dalla v0.4.0)
+
+- **Bustine:** 5 carte (3 comuni, 1 non comune, 1 rara o leggendaria). 3 in regalo all'inizio, 1 al giorno, 1 per vittoria.
+- **Rarità:** comune, non comune, rara, leggendaria, più la versione olografica Grayskull. La rarità non rende una carta più forte.
+- **Polvere di Eternia:** le copie oltre il massimo si sciolgono (comune 5, non comune 10, rara 25, leggendaria 100); creare una carta costa comune 20, non comune 40, rara 100, leggendaria 400.
+- **Scelta della Maga:** una volta al giorno scegli 1 carta tra 5 coperte.
+- **Mazzi personali:** 30 carte, una fazione, 1 o 2 Vie, solo carte che possiedi.
+
+## Note sul prototipo
 
 - La "pila" è semplificata: una Magia può essere annullata da Incanto Respinto, ma non si risponde a una risposta.
 - Le finestre di risposta ci sono solo in combattimento (dopo i blocchi), non dopo ogni singola giocata.
-- Mazzi fissi; costruttore di mazzi, collezione e campagna arrivano nelle versioni successive.
+- La CPU gioca sempre con i mazzi iniziali; la campagna arriva nella v0.5.0.

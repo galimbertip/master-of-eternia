@@ -1,6 +1,6 @@
 {
   "name": "masters-of-eternia-tcg",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "GPverse — Masters of Eternia TCG: duello di carte alla Magic a tema He-Man",
   "author": "GP",
@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "simulate": "node scripts/simulate.js 300",
+    "test": "node scripts/test-collection.js && node scripts/simulate.js 100 && node scripts/simulate-random.js 100",
     "start": "python3 -m http.server 8123"
   },
   "devDependencies": {

@@ -24,7 +24,9 @@ jobs:
         with:
           node-version: 20
       - run: npm ci || npm install
+      - run: node scripts/test-collection.js
       - run: node scripts/simulate.js 100
+      - run: node scripts/simulate-random.js 100
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

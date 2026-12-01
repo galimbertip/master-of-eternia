@@ -2,6 +2,20 @@
 
 Formato versioni: V.major.minor.patch.
 
+## v0.4.0 — 2026-12-01
+
+Collezione e costruttore di mazzi.
+
+- **Bustine** da 5 carte (3 comuni, 1 non comune, 1 rara o leggendaria): 3 in regalo al primo avvio, 1 gratis ogni 24 ore, 1 per ogni vittoria. Apertura carta per carta.
+- **Versione olografica Grayskull** (6% delle carte): solo estetica, non cambia la forza.
+- **Polvere di Eternia:** le copie oltre il massimo utile (3, o 1 per le Leggendarie) si sciolgono in Polvere; con la Polvere crei le carte che mancano (comune 20, non comune 40, rara 100, leggendaria 400).
+- **Scelta della Maga:** una volta al giorno 5 carte coperte, ne scegli una.
+- **Album** con filtri per fazione e Luoghi, carte mancanti in grigio, creazione dalla scheda della carta.
+- **Costruttore di mazzi:** nome, 1 o 2 Vie, 30 carte, limiti di copie e di collezione controllati; i mazzi iniziali si possono copiare e modificare.
+- Prima di giocare scegli quale mazzo usare; l'ultimo usato resta selezionato.
+- La collezione parte dalle carte dei due mazzi iniziali; il profilo della v0.3.0 viene convertito senza perdere Gloria e vittorie.
+- Test: logica di collezione, partite CPU con mazzi casuali che usano tutte le 40 carte, prova nel browser delle nuove schermate.
+
 ## v0.3.0 — 2026-11-26
 
 Primo prototipo giocabile.

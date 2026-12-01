@@ -11,7 +11,7 @@ const JavaScriptObfuscator = require('javascript-obfuscator');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const SOURCES = ['version.js', 'cards.js', 'engine.js', 'ai.js', 'ui.js', 'main.js'];
+const SOURCES = ['version.js', 'cards.js', 'engine.js', 'collection.js', 'ai.js', 'ui.js', 'main.js'];
 
 const versionSrc = fs.readFileSync(path.join(ROOT, 'src/version.js'), 'utf8');
 const VERSION = (versionSrc.match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1];

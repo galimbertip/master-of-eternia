@@ -1,6 +1,6 @@
 # Carte — set base
 
-> Generato da `src/cards.js` (GPverse · Masters of Eternia TCG v0.3.0). Non modificare a mano: `node scripts/gen-cards-md.js`.
+> Generato da `src/cards.js` (GPverse · Masters of Eternia TCG v0.4.0). Non modificare a mano: `node scripts/gen-cards-md.js`.
 
 Sigle delle Vie: **G** Grayskull, **A** Arcano, **B** Bestia, **T** Tecnologia, **O** Ombra.
 

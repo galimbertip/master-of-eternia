@@ -9,7 +9,7 @@
   'use strict';
 
   // Formato V.major.minor.patch
-  MOE.APP_VERSION = '0.3.0';
+  MOE.APP_VERSION = '0.4.0';
   MOE.GP_BRAND = 'GPverse';
   MOE.APP_NAME = 'Masters of Eternia TCG';
   MOE.RULES_VERSION = '0.2.0';

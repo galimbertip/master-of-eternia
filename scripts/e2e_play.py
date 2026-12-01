@@ -25,7 +25,7 @@ async def main():
         await pg.click('.splash')
         await pg.wait_for_timeout(300)
         await pg.screenshot(path=f'{OUT}/02_menu.png')
-        await pg.click(f'[data-nav=play-{SIDE}]')
+        await pg.click(f'[data-nav=side][data-id={SIDE}]')
         await pg.wait_for_timeout(400)
         await pg.screenshot(path=f'{OUT}/03_mulligan.png')
         shot = 4
