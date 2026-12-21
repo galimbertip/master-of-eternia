@@ -2,6 +2,9 @@
 
 Formato versioni: V.major.minor.patch.
 
+## v0.4.1 — 2026-12-21
+- Quando l'app si aggiorna non cancella più le copie offline delle altre app GPverse (stanno tutte su galimbertip.github.io e condividono le cache)
+
 ## v0.4.0 — 2026-12-01
 
 Collezione e costruttore di mazzi.
