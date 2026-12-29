@@ -2,7 +2,7 @@
  * GPverse — Masters of Eternia TCG — service worker (gioco offline)
  * Il nome della cache contiene la versione: a ogni rilascio la cache si rinnova.
  */
-const CACHE = 'moe-tcg-v0.4.1';
+const CACHE = 'moe-tcg-v0.5.0';
 const ASSETS = [
   './',
   './index.html',

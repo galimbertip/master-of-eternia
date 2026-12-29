@@ -1,7 +1,7 @@
 <p align="center"><img src="icons/icon.svg" width="120" alt="GP"></p>
 
 <h1 align="center">Masters of Eternia TCG</h1>
-<p align="center"><b>GPverse</b> · v0.4.1 · regole v0.2.0</p>
+<p align="center"><b>GPverse</b> · v0.5.0 · regole v0.2.0</p>
 
 Duello di carte alla **Magic: The Gathering** a tema **He-Man e i Masters of the Universe**, pensato per lo smartphone. Scegli gli Eroi o i Malvagi e sfidi la CPU: 20 punti vita, Guerrieri che attaccano e bloccano, Magie Rapide, il principe Adam che diventa He-Man e il grido "Per il potere di Grayskull!". Apri bustine, completa l'album, crea le carte con la Polvere di Eternia e costruisci i tuoi mazzi: tutto senza soldi veri.
 

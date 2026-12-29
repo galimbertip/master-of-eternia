@@ -2,6 +2,11 @@
 
 Formato versioni: V.major.minor.patch.
 
+## v0.5.0 — 2026-12-29
+- 43 illustrazioni originali al posto delle emoji: le 40 carte e le 3 trasformazioni.
+- Nuova cornice delle carte: Via, fazione, tipo e rarità si riconoscono a colpo d'occhio.
+- Arena in pietra, carte in campo più grandi, nuova bustina, raggi per le leggendarie.
+
 ## v0.4.1 — 2026-12-21
 - Quando l'app si aggiorna non cancella più le copie offline delle altre app GPverse (stanno tutte su galimbertip.github.io e condividono le cache)
 
