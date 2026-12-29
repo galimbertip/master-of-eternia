@@ -9,16 +9,6 @@
 
   const CARDS = MOE.CARDS;
 
-  const ICONS = {
-    adam: '🤴', adam_b: '💪', cringer: '🐅', cringer_b: '🐯', orko: '🎩', teela: '🏹', buzzoff: '🐝',
-    manatarms: '🔧', stratos: '🦅', manefaces: '🎭', ramman: '🐏', maga: '🦉', randor: '👑',
-    spada: '🗡️', windraider: '🛩️', battleram: '🚀', potere: '⚡', incanto: '🚫',
-    panthor: '🐈‍⬛', panthor_b: '🐆', clawful: '🦀', beastman: '🦍', triklops: '👁️', evillyn: '🔮',
-    trapjaw: '🦾', merman: '🐟', faker: '🤖', whiplash: '🦎', skeletor: '💀', havoc: '🪄', roton: '⚙️',
-    ombre: '🌑', fulmine: '🌩️', guardia: '🛡️', mercenario: '⚔️',
-    castello: '🏰', snakemtn: '🐍', palazzo: '🏛️', palude: '🌿', lago: '🌊', foresta: '🌲', pointdread: '🗼', valle: '🌋'
-  };
-
   const TYPE_LABEL = { guerriero: 'Guerriero', arma: 'Arma', mezzo: 'Mezzo', magia: 'Magia', rapida: 'Magia Rapida', luogo: 'Luogo' };
   const KW_LABEL = { volo: 'Volo', travolgere: 'Travolgere', carica: 'Carica', vigilanza: 'Vigilanza', squadra: 'Squadra' };
   const PHASE_LABEL = {
@@ -47,6 +37,13 @@
 
   function viaColor(c) {
     return c.mainVia ? MOE.VIE[c.mainVia].color : '#9a9aa8';
+  }
+
+  /** faccia di una carta piccola: illustrazione, tipo, costo, nome, rarità, valori */
+  function cardFace(c, cost) {
+    return MOE.art(c.id) + '<div class="htop">' + MOE.typeMark(c) + costHTML(cost) + '</div>' +
+      MOE.rarityMark(c) + '<div class="hname' + (c.name.length > 20 ? ' lungo' : '') + '"><span>' + esc(c.name) + '</span></div>' +
+      (c.type === 'guerriero' ? '<div class="hstat">' + c.atk + '/' + c.def + '</div>' : '<div class="htype">' + TYPE_LABEL[c.type] + '</div>');
   }
 
   // =====================================================================
@@ -209,7 +206,7 @@
 
     async answerShout(g, p, stake) {
       const id = await this.ui.modalChoice({
-        title: '📣 Per il potere di Grayskull!',
+        title: 'Per il potere di Grayskull!',
         text: 'L\'avversario raddoppia la posta: ora vale ' + stake + ' Gloria. Accetti, o ti ritiri perdendo ' + (stake / 2) + '?',
         choices: [{ id: 'y', label: 'Accetto la sfida' }, { id: 'n', label: 'Mi ritiro', ghost: true }]
       });
@@ -257,12 +254,13 @@
       const me = g.players[0], op = g.players[1];
       const h = this.human;
       const myTurn = g.active === 0;
+      const side = (p) => 'campo-' + p.faction;
 
       el.innerHTML =
         this.playerBar(op, false) +
-        '<div class="row board-row opp">' + this.boardHTML(op) + '</div>' +
+        '<div class="row board-row opp ' + side(op) + '">' + this.boardHTML(op) + '</div>' +
         this.centerHTML() +
-        '<div class="row board-row me">' + this.boardHTML(me) + '</div>' +
+        '<div class="row board-row me ' + side(me) + '">' + this.boardHTML(me) + '</div>' +
         this.playerBar(me, true) +
         '<div class="hand">' + me.hand.map((c) => this.handCard(c)).join('') + '</div>' +
         this.actionBar();
@@ -275,12 +273,12 @@
       const g = this.game;
       const crystals = p.crystals.map((c) =>
         '<i class="crys' + (c.exhausted ? ' used' : '') + '" style="background:' + MOE.VIE[c.via].color + '"></i>').join('');
-      const arm = mine && p.armeria.length ? '<button class="chip" data-act="armeria">🗡️ ' + p.armeria.length + '</button>' : '';
+      const arm = mine && p.armeria.length ? '<button class="chip" data-act="armeria" aria-label="Armeria">' + MOE.icon('spade') + ' ' + p.armeria.length + '</button>' : '';
       return '<div class="pbar ' + (mine ? 'me' : 'opp') + (g.active === p.index ? ' active' : '') + '">' +
-        '<div class="pname">' + esc(p.name) + (p.shoutUsed ? ' <span title="grido usato">📣</span>' : '') + '</div>' +
-        '<div class="life">❤️ ' + Math.max(0, p.life) + '</div>' +
+        '<div class="pname">' + esc(p.name) + (p.shoutUsed ? ' <span title="grido usato">' + MOE.icon('grido') + '</span>' : '') + '</div>' +
+        '<div class="life">' + MOE.icon('cuore') + Math.max(0, p.life) + '</div>' +
         '<div class="crystals">' + crystals + '</div>' +
-        '<div class="meta">✋' + p.hand.length + ' 📚' + p.deck.length + ' 🪦' + p.grave.length + arm + '</div>' +
+        '<div class="meta">' + MOE.icon('mano') + p.hand.length + MOE.icon('mazzo') + p.deck.length + MOE.icon('tomba') + p.grave.length + arm + '</div>' +
         '</div>';
     }
 
@@ -288,7 +286,7 @@
       const g = this.game;
       const l = g.luogo;
       const lHTML = l
-        ? '<div class="luogo" data-act="luogo"><span class="licon">' + ICONS[l.inst.id] + '</span><span class="lname">' + esc(CARDS[l.inst.id].name) +
+        ? '<div class="luogo" data-act="luogo">' + MOE.art(l.inst.id) + '<span class="lname">' + esc(CARDS[l.inst.id].name) +
           (l.counters ? ' · ' + l.counters : '') + '</span><span class="lowner">di ' + esc(l.owner.name) + '</span></div>'
         : '<div class="luogo empty">Nessun Luogo</div>';
       const last = g.logLines.slice(-2).map(esc).join('<br>');
@@ -299,7 +297,7 @@
     }
 
     boardHTML(p) {
-      if (!p.board.length) return '<div class="empty-board">—</div>';
+      if (!p.board.length) return '<div class="empty-board">Nessun Guerriero in campo</div>';
       return p.board.map((u) => this.unitCard(u)).join('');
     }
 
@@ -308,8 +306,7 @@
       const c = CARDS[u.cardId];
       const s = g.stats(u);
       const name = g.unitName(u);
-      const icon = ICONS[u.cardId + (u.transformed ? '_b' : '')] || ICONS[u.cardId];
-      const cls = ['unit'];
+      const cls = ['unit', MOE.frameClass(c)];
       if (u.exhausted) cls.push('exhausted');
       if (u.attacking) cls.push('attacking');
       if (u.blocking) cls.push('blocking');
@@ -323,15 +320,15 @@
         if (g.players[0].board.includes(u) && !u.exhausted) cls.push('selectable');
       }
       if (h.mode === 'target' && h.target && h.target.options.has(u)) cls.push('targetable');
-      const kws = [...s.kw].filter((k) => KW_LABEL[k]).map((k) => KW_LABEL[k][0]).join('');
-      const eq = u.equips.length ? '<span class="eq">' + u.equips.map((e) => ICONS[e.id]).join('') + '</span>' : '';
+      const kws = [...s.kw].filter((k) => KW_LABEL[k]).map((k) => MOE.icon(k)).join('');
+      const eq = u.equips.length ? '<span class="eq">' + u.equips.map((e) => MOE.art(e.id)).join('') + '</span>' : '';
       const sick = u.summonSick && !s.kw.has('carica') && g.players[0].board.includes(u) && g.active === 0 ? '<span class="zzz">z</span>' : '';
-      const blockTag = h.mode === 'block' && h.blockMap.has(u) ? '<span class="btag">🛡️→' + esc(g.unitName(h.blockMap.get(u)).split(' ')[0]) + '</span>' : '';
+      const blockTag = h.mode === 'block' && h.blockMap.has(u) ? '<span class="btag">blocca ' + esc(g.unitName(h.blockMap.get(u)).split(' ')[0]) + '</span>' : '';
       const dmg = u.damage ? '<span class="dmg">-' + u.damage + '</span>' : '';
-      const sh = u.shield ? '<span class="shield">🛡️</span>' : '';
+      const sh = u.shield ? '<span class="shield">' + MOE.icon('scudo') + '</span>' : '';
       return '<div class="' + cls.join(' ') + '" data-act="unit" data-uid="' + u.uid + '" style="--via:' + viaColor(c) + '">' +
-        '<div class="uname">' + esc(name) + '</div>' +
-        '<div class="uicon">' + icon + '</div>' +
+        MOE.art(u.cardId + (u.transformed ? '_b' : '')) +
+        '<div class="uname"><span>' + esc(name) + '</span></div>' +
         '<div class="ukw">' + kws + '</div>' + eq + sick + dmg + sh + blockTag +
         '<div class="ustat">' + s.atk + '/' + (s.def - u.damage) + '</div></div>';
     }
@@ -342,26 +339,22 @@
       const me = g.players[0];
       const timing = h.mode === 'main' ? 'main' : h.mode === 'respond' ? 'response' : null;
       const playable = timing && g.canPlay(me, inst, timing);
-      return '<div class="hcard' + (playable ? ' playable' : '') + '" data-act="hand" data-uid="' + inst.uid + '" style="--via:' + viaColor(c) + '">' +
-        '<div class="htop">' + costHTML(g.costFor(me, c)) + '</div>' +
-        '<div class="hicon">' + ICONS[c.id] + '</div>' +
-        '<div class="hname">' + esc(c.name) + '</div>' +
-        (c.type === 'guerriero' ? '<div class="hstat">' + c.atk + '/' + c.def + '</div>' : '<div class="htype">' + TYPE_LABEL[c.type] + '</div>') +
-        '</div>';
+      return '<div class="hcard ' + MOE.frameClass(c) + (playable ? ' playable' : '') + '" data-act="hand" data-uid="' + inst.uid + '" style="--via:' + viaColor(c) + '">' +
+        cardFace(c, g.costFor(me, c)) + '</div>';
     }
 
     actionBar() {
       const g = this.game, h = this.human;
       const me = g.players[0];
       let prompt = '', buttons = '';
-      const shoutBtn = g.canShout(me) && (h.mode === 'main') ? '<button class="btn shout" data-act="btn" data-id="shout">📣 Grido</button>' : '';
-      const menuBtn = '<button class="btn ghost small" data-act="btn" data-id="menu">⋯</button>';
+      const shoutBtn = g.canShout(me) && (h.mode === 'main') ? '<button class="btn shout" data-act="btn" data-id="shout">' + MOE.icon('grido') + 'Grido</button>' : '';
+      const menuBtn = '<button class="btn ghost small" data-act="btn" data-id="menu" aria-label="Menu">⋯</button>';
       if (g.over) {
         prompt = 'Partita finita';
       } else if (h.mode === 'main') {
         prompt = h.phase === 'main1' ? 'Gioca carte, poi vai all\'attacco' : 'Seconda fase principale';
         buttons = shoutBtn + (h.phase === 'main1'
-          ? '<button class="btn primary" data-act="btn" data-id="pass">⚔️ Combattimento</button>'
+          ? '<button class="btn primary" data-act="btn" data-id="pass">' + MOE.icon('spade') + 'Combattimento</button>'
           : '<button class="btn primary" data-act="btn" data-id="pass">Fine turno ▶</button>');
       } else if (h.mode === 'respond') {
         prompt = 'Risposta: Magie Rapide, Trasformazione, La Maga';
@@ -378,8 +371,9 @@
       } else {
         prompt = g.active === 0 ? '…' : 'La CPU sta giocando…';
       }
-      return '<div class="actionbar"><div class="prompt">' + esc(prompt) + '</div><div class="btns">' + buttons + menuBtn + '</div>' +
-        '<div class="brand">' + MOE.GP_LOGO_SVG(18) + '<span>' + MOE.versionLabel() + '</span></div></div>';
+      return '<div class="actionbar"><div class="prompt">' + esc(prompt) + '</div>' +
+        '<div class="brand">' + MOE.GP_LOGO_SVG(18) + '<span>' + MOE.versionLabel() + '</span></div>' +
+        '<div class="btns">' + buttons + menuBtn + '</div></div>';
     }
 
     // ---------------------------------------------------------
@@ -464,8 +458,8 @@
         if (u.transformed && c.back) extra += '<div class="dline dim">Lato frontale: ' + esc(c.name) + ' — ' + esc(c.text) + '</div>';
         else if (c.back) extra += '<div class="dline dim">Retro: ' + esc(c.back.name) + ' ' + c.back.atk + '/' + c.back.def + ' — ' + esc(c.back.text) + '</div>';
         if (h.mode === 'main' || h.mode === 'respond') {
-          if (g.canTransformAdam(me, u)) actions += '<button class="btn primary" data-act="modal-do" data-do="transform">⚡ Trasforma (3G)</button>';
-          if (g.canMagaShield(me, u)) actions += '<button class="btn primary" data-act="modal-do" data-do="shield">🛡️ Proteggi</button>';
+          if (g.canTransformAdam(me, u)) actions += '<button class="btn primary" data-act="modal-do" data-do="transform">' + MOE.icon('fulmine') + 'Trasforma (3G)</button>';
+          if (g.canMagaShield(me, u)) actions += '<button class="btn primary" data-act="modal-do" data-do="shield">' + MOE.icon('scudo') + 'Proteggi</button>';
         }
       } else {
         c = CARDS[d.inst.id];
@@ -482,12 +476,11 @@
         }
       }
       const name = face.name;
-      const icon = d.unit ? (ICONS[c.id + (d.unit.transformed ? '_b' : '')] || ICONS[c.id]) : ICONS[c.id];
       const html =
-        '<div class="dcard" style="--via:' + viaColor(c) + '">' +
+        '<div class="dcard ' + MOE.frameClass(c) + '" style="--via:' + viaColor(c) + '">' +
         '<div class="dhead"><span class="dname">' + esc(name) + '</span>' + costHTML(g.costFor(me, c)) + '</div>' +
-        '<div class="dicon">' + icon + '</div>' +
-        '<div class="dtype">' + TYPE_LABEL[c.type] + ' · ' + (c.faction === 'neutrale' ? 'Neutrale' : c.faction === 'eroi' ? 'Eroi' : 'Malvagi') + ' · ' + c.rarity + '</div>' +
+        MOE.art(c.id + (d.unit && d.unit.transformed ? '_b' : ''), 'dart') +
+        '<div class="dtype">' + MOE.typeMark(c) + TYPE_LABEL[c.type] + ' · ' + (c.faction === 'neutrale' ? 'Neutrale' : c.faction === 'eroi' ? 'Eroi' : 'Malvagi') + ' · ' + c.rarity + MOE.rarityMark(c) + '</div>' +
         '<div class="dtext">' + esc(face.text) + '</div>' +
         (c.type === 'guerriero' ? '<div class="dstat">' + face.atk + '/' + face.def + '</div>' : '') +
         (statsLine ? '<div class="dline">' + esc(statsLine) + '</div>' : '') + extra +
@@ -512,11 +505,9 @@
 
     miniCard(inst, extraCls, idx, badge) {
       const c = CARDS[inst.id];
-      return '<div class="hcard mini ' + (extraCls || '') + '" data-act="modal-pick" data-idx="' + idx + '" style="--via:' + viaColor(c) + '">' +
+      return '<div class="hcard mini ' + MOE.frameClass(c) + ' ' + (extraCls || '') + '" data-act="modal-pick" data-idx="' + idx + '" style="--via:' + viaColor(c) + '">' +
         (badge ? '<b class="ord">' + badge + '</b>' : '') +
-        '<div class="htop">' + costHTML(c.costObj) + '</div><div class="hicon">' + ICONS[c.id] + '</div>' +
-        '<div class="hname">' + esc(c.name) + '</div>' +
-        (c.type === 'guerriero' ? '<div class="hstat">' + c.atk + '/' + c.def + '</div>' : '<div class="htype">' + TYPE_LABEL[c.type] + '</div>') + '</div>';
+        cardFace(c, c.costObj) + '</div>';
     }
 
     modalChoice(opts) {
@@ -619,7 +610,7 @@
       const rows = me.armeria.map((e, i) => {
         const c = CARDS[e.id];
         const can = (h.mode === 'main') && g.canReEquip(me, e);
-        return '<div class="arow">' + ICONS[e.id] + ' ' + esc(c.name) + ' (Equipaggia ' + (c.equip || 0) + ')' +
+        return '<div class="arow">' + MOE.art(e.id) + '<span>' + esc(c.name) + ' (Equipaggia ' + (c.equip || 0) + ')</span>' +
           (can ? ' <button class="btn primary small" data-act="modal-reequip" data-idx="' + i + '">Sposta</button>' : '') + '</div>';
       }).join('');
       this.detail = null;
@@ -633,13 +624,13 @@
       this.showModal('<h3>' + MOE.GP_LOGO_SVG(28) + ' ' + esc(MOE.APP_NAME) + '</h3><p>' + MOE.GP_BRAND + ' · ' + MOE.versionLabel() + ' · regole v' + MOE.RULES_VERSION + '</p>' +
         '<div class="mbtns col">' +
         '<button class="btn ghost" data-act="modal-close">Torna alla partita</button>' +
-        (canSurrender ? '<button class="btn danger" data-act="modal-surrender">🏳️ Arrenditi (perdi ' + this.game.stake + ' Gloria)</button>' : '') +
+        (canSurrender ? '<button class="btn danger" data-act="modal-surrender">' + MOE.icon('bandiera') + 'Arrenditi (perdi ' + this.game.stake + ' Gloria)</button>' : '') +
         '</div>');
     }
   }
 
   MOE.GameUI = GameUI;
   MOE.HumanController = HumanController;
-  MOE.ICONS = ICONS;
+  MOE.cardFace = cardFace;
   MOE.costHTML = costHTML;
 })(globalThis.MOE = globalThis.MOE || {});

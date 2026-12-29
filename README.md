@@ -22,6 +22,7 @@ Duello di carte alla **Magic: The Gathering** a tema **He-Man e i Masters of the
 | --- | --- |
 | `src/version.js` | Unica fonte di `APP_VERSION` e `GP_BRAND` |
 | `src/cards.js` | Carte del set base e mazzi iniziali |
+| `src/art.js` | Illustrazioni SVG originali, simboli, bustina, dorso e paesaggi |
 | `src/engine.js` | Regole del duello, senza interfaccia |
 | `src/collection.js` | Profilo, bustine, Polvere, Scelta della Maga, mazzi personali |
 | `src/ai.js` | Avversario CPU |

@@ -14,6 +14,7 @@ const ASSETS = [
   /* BUILD:ASSETS */
   './src/version.js',
   './src/cards.js',
+  './src/art.js',
   './src/engine.js',
   './src/collection.js',
   './src/ai.js',

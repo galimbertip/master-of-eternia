@@ -25,23 +25,20 @@
   function card(id, opts) {
     opts = opts || {};
     const c = CARDS[id];
-    const cls = ['hcard', 'mini', 'scard'];
+    const cls = ['hcard', 'mini', 'scard', MOE.frameClass(c)];
     if (opts.missing) cls.push('missing');
     if (opts.holo) cls.push('holo');
     if (opts.cls) cls.push(opts.cls);
     const attrs = opts.attrs || '';
     return '<div class="' + cls.join(' ') + '" ' + attrs + ' style="--via:' + viaColor(c) + '">' +
       (opts.badge ? '<b class="ord">' + opts.badge + '</b>' : '') +
-      '<div class="htop">' + MOE.costHTML(c.costObj) + '</div>' +
-      '<div class="hicon">' + (opts.missing ? '❔' : MOE.ICONS[id]) + '</div>' +
-      '<div class="hname">' + esc(c.name) + '</div>' +
-      (c.type === 'guerriero' ? '<div class="hstat">' + c.atk + '/' + c.def + '</div>' : '<div class="htype">' + TYPE_LABEL[c.type] + '</div>') +
+      MOE.cardFace(c, c.costObj) +
       (opts.foot ? '<div class="sfoot">' + opts.foot + '</div>' : '') +
       '</div>';
   }
 
   function cardBack(attrs) {
-    return '<div class="hcard mini cardback" ' + (attrs || '') + '>' + MOE.GP_LOGO_SVG(40) + '<span>Eternia</span></div>';
+    return '<div class="hcard mini cardback" ' + (attrs || '') + '>' + MOE.GP_LOGO_SVG(34) + '<span>Eternia</span></div>';
   }
 
   const App = {
@@ -126,7 +123,7 @@
     topbar(title, back) {
       const p = this.profile;
       return '<header class="topbar"><button class="btn ghost small" data-nav="' + (back || 'menu') + '">‹ Indietro</button>' +
-        '<h2>' + esc(title) + '</h2><div class="wallet">✨ ' + p.dust + '</div></header>';
+        '<h2>' + esc(title) + '</h2><div class="wallet">' + MOE.icon('polvere') + p.dust + '</div></header>';
     },
 
     screen(cls, html) {
@@ -176,21 +173,21 @@
       const owned = Object.keys(CARDS).filter((id) => MOE.owned(p, id) > 0).length;
       this.screen('menu',
         '<header class="mhead">' + MOE.GP_LOGO_SVG(44) + '<div><h2>Masters of Eternia</h2>' +
-        '<div class="gloria">🏆 ' + p.gloria + ' Gloria · ' + p.wins + 'V ' + p.losses + 'S · ✨ ' + p.dust + ' Polvere</div></div></header>' +
+        '<div class="gloria">' + MOE.icon('coppa') + p.gloria + ' Gloria · ' + p.wins + 'V ' + p.losses + 'S · ' + MOE.icon('polvere') + p.dust + ' Polvere</div></div></header>' +
         '<p class="pick">Scegli da che parte stare</p>' +
         '<div class="sides">' +
-        '<button class="side eroi" data-nav="side" data-id="eroi"><span class="sicon">💪</span><b>Eroi</b><span>' + deckName('eroi') + '</span></button>' +
-        '<button class="side malvagi" data-nav="side" data-id="malvagi"><span class="sicon">💀</span><b>Malvagi</b><span>' + deckName('malvagi') + '</span></button>' +
+        '<button class="side eroi" data-nav="side" data-id="eroi">' + MOE.art('adam_b') + '<b>Eroi</b><span>' + deckName('eroi') + '</span></button>' +
+        '<button class="side malvagi" data-nav="side" data-id="malvagi">' + MOE.art('skeletor') + '<b>Malvagi</b><span>' + deckName('malvagi') + '</span></button>' +
         '</div>' +
         '<div class="mgrid">' +
-        '<button class="mtile" data-nav="packs"><span class="ti">🎁</span><b>Bustine</b><span>' + p.packs + ' da aprire</span>' +
+        '<button class="mtile" data-nav="packs"><span class="ti"><i class="busta"></i></span><b>Bustine</b><span>' + p.packs + ' da aprire</span>' +
         (dailyReady ? '<i class="dot">regalo</i>' : '') + '</button>' +
-        '<button class="mtile" data-nav="maga"><span class="ti">🦉</span><b>Scelta della Maga</b><span>' + (magaReady ? 'Pronta' : 'tra ' + hours(MOE.msUntilDaily({ lastDailyPack: p.lastMagaPick }))) + '</span>' +
+        '<button class="mtile" data-nav="maga"><span class="ti">' + MOE.art('maga') + '</span><b>Scelta della Maga</b><span>' + (magaReady ? 'Pronta' : 'tra ' + hours(MOE.msUntilDaily({ lastDailyPack: p.lastMagaPick }))) + '</span>' +
         (magaReady ? '<i class="dot">!</i>' : '') + '</button>' +
-        '<button class="mtile" data-nav="album"><span class="ti">📖</span><b>Album</b><span>' + owned + '/' + Object.keys(CARDS).length + ' carte</span></button>' +
-        '<button class="mtile" data-nav="decks"><span class="ti">🃏</span><b>Mazzi</b><span>' + p.decks.length + ' personali</span></button>' +
+        '<button class="mtile" data-nav="album"><span class="ti">' + MOE.art('castello') + '</span><b>Album</b><span>' + owned + '/' + Object.keys(CARDS).length + ' carte</span></button>' +
+        '<button class="mtile" data-nav="decks"><span class="ti"><i class="dorso"></i><i class="dorso"></i><i class="dorso"></i></span><b>Mazzi</b><span>' + p.decks.length + ' personali</span></button>' +
         '</div>' +
-        '<button class="btn ghost wide" data-nav="rules">📜 Regole rapide</button>' +
+        '<button class="btn ghost wide" data-nav="rules">' + MOE.icon('regole') + 'Regole rapide</button>' +
         this.brandFooter());
     },
 
@@ -218,7 +215,7 @@
         '<li><b>Attacco:</b> tocca i tuoi Guerrieri che attaccano. Un Guerriero appena schierato non attacca, salvo Carica.</li>' +
         '<li><b>Blocco:</b> tocca un tuo Guerriero, poi l\'attaccante da bloccare. Chi ha Volo si blocca solo con Volo.</li>' +
         '<li><b>Magie Rapide</b> e la Trasformazione di Adam si usano anche durante il combattimento.</li>' +
-        '<li><b>📣 Grido:</b> una volta a partita raddoppi la posta in Gloria; l\'avversario accetta o si ritira.</li>' +
+        '<li><b>Grido:</b> una volta a partita raddoppi la posta in Gloria; l\'avversario accetta o si ritira.</li>' +
         '<li><b>Luoghi:</b> ne resta in gioco uno solo. Castello Grayskull e Snake Mountain danno vittorie alternative.</li>' +
         '<li><b>Collezione:</b> 1 bustina al giorno e 1 per ogni vittoria. I doppioni oltre il massimo diventano Polvere di Eternia, con cui crei le carte che ti mancano. La rarità non rende una carta più forte.</li>' +
         '<li><b>Mazzi:</b> 30 carte, una fazione, 1 o 2 Vie, max 3 copie (1 per le Leggendarie).</li>' +
@@ -232,11 +229,12 @@
       const p = this.profile;
       const ready = MOE.dailyPackReady(p);
       this.screen('packs', this.topbar('Bustine') +
-        '<div class="packhero">' + cardBack('') + '<div class="packcount">' + p.packs + '</div></div>' +
+        '<div class="packhero' + (p.packs ? '' : ' vuoto') + '">' + (p.packs > 1 ? '<i class="busta b2"></i>' : '') + (p.packs > 2 ? '<i class="busta b3"></i>' : '') +
+        '<i class="busta">' + MOE.GP_LOGO_SVG(34) + '</i><div class="packcount">' + p.packs + '</div></div>' +
         '<p class="pick center-t">' + (p.packs ? 'Hai ' + p.packs + ' bustin' + (p.packs === 1 ? 'a' : 'e') + ' da aprire' : 'Nessuna bustina: vinci una partita o torna domani') + '</p>' +
         '<div class="mbtns col">' +
         (p.packs ? '<button class="btn primary" data-nav="open">Apri una bustina</button>' : '') +
-        (ready ? '<button class="btn shout" data-nav="claim">🎁 Ritira la bustina del giorno</button>'
+        (ready ? '<button class="btn shout" data-nav="claim">' + MOE.icon('dono') + 'Ritira la bustina del giorno</button>'
           : '<p class="note">Prossima bustina gratis tra ' + hours(MOE.msUntilDaily(p)) + '</p>') +
         '</div><p class="note">Ogni bustina: 3 comuni, 1 non comune, 1 rara o leggendaria. Le copie oltre il massimo diventano Polvere di Eternia.</p>' +
         this.brandFooter());
@@ -255,8 +253,8 @@
       const all = r.flipped.every(Boolean);
       const cards = r.cards.map((c, i) => {
         if (!r.flipped[i]) return cardBack('data-nav="flip" data-id="' + i + '"');
-        const tag = c.isNew ? 'NUOVA' : c.dust ? '+' + c.dust + ' ✨' : '';
-        return '<div class="revealed r-' + CARDS[c.id].rarity.replace(' ', '') + '">' +
+        const tag = c.isNew ? 'NUOVA' : c.dust ? '+' + c.dust + MOE.icon('polvere') : '';
+        return '<div class="revealed' + (r.fresh === i || r.fresh === 'all' ? ' fresh' : '') + ' r-' + CARDS[c.id].rarity.replace(' ', '') + '">' +
           card(c.id, { holo: c.holo, attrs: 'data-nav="cardinfo" data-id="' + c.id + '"', foot: tag }) + '</div>';
       }).join('');
       const dust = r.cards.reduce((s, c) => s + c.dust, 0);
@@ -271,8 +269,8 @@
         '</div>' + this.brandFooter());
     },
 
-    flip(i) { if (this.reveal) { this.reveal.flipped[i] = true; this.renderReveal(); } },
-    flipAll() { if (this.reveal) { this.reveal.flipped = this.reveal.flipped.map(() => true); this.renderReveal(); } },
+    flip(i) { if (this.reveal) { this.reveal.flipped[i] = true; this.reveal.fresh = i; this.renderReveal(); } },
+    flipAll() { if (this.reveal) { this.reveal.flipped = this.reveal.flipped.map(() => true); this.reveal.fresh = 'all'; this.renderReveal(); } },
 
     // ---------------------------------------------------------
     // Scelta della Maga
@@ -281,7 +279,7 @@
       const p = this.profile;
       if (!MOE.magaReady(p) && !(this.maga && this.maga.taken != null)) {
         this.screen('maga', this.topbar('Scelta della Maga') +
-          '<div class="magahero">🦉</div><p class="center-t">La Maga sta riposando. Torna tra ' + hours(MOE.msUntilDaily({ lastDailyPack: p.lastMagaPick })) + '.</p>' +
+          '' + MOE.art('maga', 'magahero') + '<p class="center-t">La Maga sta riposando. Torna tra ' + hours(MOE.msUntilDaily({ lastDailyPack: p.lastMagaPick })) + '.</p>' +
           this.brandFooter());
         return;
       }
@@ -289,7 +287,7 @@
       const m = this.maga;
       const cards = m.cards.map((c, i) => {
         if (m.taken == null) return cardBack('data-nav="magapick" data-id="' + i + '"');
-        return '<div class="revealed ' + (i === m.taken ? 'chosen' : 'notchosen') + '">' + card(c.id, { holo: c.holo, foot: i === m.taken ? 'TUA' : '' }) + '</div>';
+        return '<div class="revealed fresh ' + (i === m.taken ? 'chosen' : 'notchosen') + '">' + card(c.id, { holo: c.holo, foot: i === m.taken ? 'TUA' : '' }) + '</div>';
       }).join('');
       const res = m.result;
       this.screen('maga', this.topbar('Scelta della Maga') +
@@ -327,7 +325,7 @@
       }).join('');
       const owned = Object.keys(CARDS).filter((id) => MOE.owned(p, id) > 0).length;
       this.screen('album', this.topbar('Album') +
-        '<p class="pick">' + owned + ' carte diverse su ' + Object.keys(CARDS).length + ' · ✨ ' + p.dust + ' Polvere di Eternia</p>' +
+        '<p class="pick">' + owned + ' carte diverse su ' + Object.keys(CARDS).length + ' · ' + MOE.icon('polvere') + p.dust + ' Polvere di Eternia</p>' +
         '<div class="tabs">' + tabs + '</div><div class="cardgrid">' + grid + '</div>' + this.brandFooter());
     },
 
@@ -340,17 +338,17 @@
       const canCraft = MOE.canCraft(p, id);
       const full = n >= MOE.maxCopies(id);
       this.modal(
-        '<div class="dcard" style="--via:' + viaColor(c) + '">' +
+        '<div class="dcard ' + MOE.frameClass(c) + (n ? '' : ' nonposs') + '" style="--via:' + viaColor(c) + '">' +
         '<div class="dhead"><span class="dname">' + esc(c.name) + '</span>' + MOE.costHTML(c.costObj) + '</div>' +
-        '<div class="dicon">' + MOE.ICONS[id] + '</div>' +
-        '<div class="dtype">' + TYPE_LABEL[c.type] + ' · ' + FACTION_LABEL[c.faction] + ' · ' + c.rarity + '</div>' +
+        MOE.art(id, 'dart') +
+        '<div class="dtype">' + MOE.typeMark(c) + TYPE_LABEL[c.type] + ' · ' + FACTION_LABEL[c.faction] + ' · ' + c.rarity + MOE.rarityMark(c) + '</div>' +
         '<div class="dtext">' + esc(c.text) + '</div>' +
         (c.back ? '<div class="dline dim">Retro: ' + esc(c.back.name) + ' ' + c.back.atk + '/' + c.back.def + ' — ' + esc(c.back.text) + '</div>' : '') +
         (c.type === 'guerriero' ? '<div class="dstat">' + c.atk + '/' + c.def + '</div>' : '') +
         '<div class="dline">Possiedi ' + n + '/' + MOE.maxCopies(id) + (rec.holo ? ' · ✦ ' + rec.holo + ' olografica Grayskull' : '') + '</div>' +
         '<div class="dback">' + MOE.GP_LOGO_SVG(16) + ' GPverse</div></div>' +
         '<div class="mbtns">' +
-        (full ? '' : '<button class="btn primary" data-nav="craft" data-id="' + id + '"' + (canCraft ? '' : ' disabled') + '>Crea · ' + cost + ' ✨</button>') +
+        (full ? '' : '<button class="btn primary" data-nav="craft" data-id="' + id + '"' + (canCraft ? '' : ' disabled') + '>Crea · ' + cost + MOE.icon('polvere') + '</button>') +
         '<button class="btn ghost" data-nav="closemodal">Chiudi</button></div>' +
         (!full && !canCraft ? '<p class="note center-t">Ti servono ' + (cost - p.dust) + ' Polvere in più</p>' : ''));
     },
@@ -367,7 +365,7 @@
             '<b>' + esc(d.name) + '</b><span class="svie">' + this.viePips(d.vie) + '</span>' +
             '<span>' + (d.starter ? 'Iniziale · tocca per copiarlo' : MOE.deckCount(d) + '/30' + (errs.length ? ' · da completare' : ' · pronto')) + '</span></button>';
         }).join('');
-        return '<h3 class="dsec">' + (f === 'eroi' ? '💪 Eroi' : '💀 Malvagi') + '</h3><div class="decklist">' + rows + '</div>' +
+        return '<h3 class="dsec">' + MOE.art(f === 'eroi' ? 'adam_b' : 'skeletor') + (f === 'eroi' ? 'Eroi' : 'Malvagi') + '</h3><div class="decklist">' + rows + '</div>' +
           '<button class="btn ghost wide" data-nav="newdeck" data-id="' + f + '">+ Nuovo mazzo ' + (f === 'eroi' ? 'Eroi' : 'Malvagi') + '</button>';
       };
       this.screen('decks', this.topbar('Mazzi') + section('eroi') + section('malvagi') + this.brandFooter());
@@ -427,7 +425,7 @@
         const c = CARDS[id];
         const k = d.list[id] || 0;
         return '<div class="edrow' + (k ? ' in' : '') + '">' +
-          '<span class="edicon" data-nav="cardinfo" data-id="' + id + '">' + MOE.ICONS[id] + '</span>' +
+          '<span class="edicon" data-nav="cardinfo" data-id="' + id + '">' + MOE.art(id) + '</span>' +
           '<span class="edname" data-nav="cardinfo" data-id="' + id + '"><b>' + esc(c.name) + '</b><small>' + TYPE_LABEL[c.type] +
           (c.type === 'guerriero' ? ' ' + c.atk + '/' + c.def : '') + ' · possiedi ' + MOE.owned(p, id) + '</small></span>' +
           MOE.costHTML(c.costObj) +
@@ -508,7 +506,7 @@
         '<h2>' + (won ? 'Vittoria!' : 'Sconfitta') + '</h2>' +
         '<p>' + esc(res.reason) + '</p>' +
         '<p class="gl">' + (won ? '+' : '−') + res.stake + ' Gloria · totale ' + pr.gloria + '</p>' +
-        (won ? '<p class="gl">🎁 +1 bustina</p>' : '') +
+        (won ? '<p class="gl">' + MOE.icon('dono') + '+1 bustina</p>' : '') +
         '<div class="mbtns col"><button class="btn primary" data-nav="rematch">Rivincita</button>' +
         (won ? '<button class="btn shout" data-nav="packs">Apri le bustine</button>' : '') +
         '<button class="btn ghost" data-nav="menu">Menu</button></div></div>');
